@@ -1,5 +1,7 @@
 # Component Library
 
+Live: https://ronan-k.github.io/component-library/
+
 33 interface components in ten visual styles. Plain HTML, CSS and a little JavaScript: no build, no dependency.
 
 - `index.html`: the gallery, with search and the style switcher.
@@ -18,3 +20,7 @@ Copy a block of `styles.css`, rename it and change the values.
 ## Work on it
 
 Serve the folder with any static server. `check.html` pastes the code of every component into a plain page and compares it with the preview, in each style.
+
+## Licence
+
+Code: MIT. Fonts in `fonts/`: SIL Open Font License 1.1, one licence file per family.
