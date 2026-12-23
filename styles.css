@@ -1,0 +1,108 @@
+/* Ten visual styles on one set of roles.
+   A component only ever reads these variables, so it works in every style.
+   Colour:  --bg --surface --sunken --ink --muted --line --accent --accent-ink --alert --ok
+   Shape:   --r (corner) --r-pill --bw (border width) --shadow --press (how a pressed part moves)
+   Type:    --font --display --display-weight --display-style --display-case --display-track
+   Motion:  --ease --t (base duration)                                                        */
+
+:root, [data-style] {
+  color-scheme: light; --display: var(--font);
+  --display-weight: 700; --display-style: normal; --display-case: none; --display-track: -.035em;
+}
+
+:root, [data-style="plain"] {
+  color-scheme: light;
+  --bg: #ffffff; --surface: #ffffff; --sunken: #f1f3f8; --ink: #14161c; --muted: #5a6070; --line: #cfd4e0;
+  --accent: #1c3bff; --accent-ink: #ffffff; --alert: #c01f2e; --ok: #14733c;
+  --r: 12px; --r-pill: 99px; --bw: 1px; --shadow: none; --press: scale(.97);
+  --font: "Figtree", "Avenir Next", "Segoe UI", system-ui, sans-serif; --display: var(--font);
+  --display-weight: 700; --display-style: normal; --display-case: none; --display-track: -.035em;
+  --ease: cubic-bezier(.2, .9, .3, 1); --t: 220ms;
+}
+
+[data-style="press"] {
+  --bg: #ffe0cf; --surface: #ffe0cf; --sunken: #f7cfba; --ink: #14110f; --muted: #5a463b; --line: #14110f;
+  --accent: #0b5f58; --accent-ink: #ffffff; --alert: #a01818; --ok: #0b5f58;
+  --r: 0px; --r-pill: 0px; --bw: 1px; --shadow: none; --press: translateY(1px);
+  --font: "Source Serif 4", Charter, "Iowan Old Style", Georgia, serif;
+  --display: "Bodoni Moda", "Bodoni 72", Didot, serif;
+  --display-weight: 700; --display-track: -.03em;
+  --ease: cubic-bezier(.4, 0, .2, 1); --t: 260ms;
+}
+
+[data-style="tile"] {
+  --bg: #0a27b8; --surface: #ffffff; --sunken: #e8ecff; --ink: #0b1238; --muted: #4a5585; --line: #b9c3f0;
+  --accent: #0a27b8; --accent-ink: #ffffff; --alert: #b8172b; --ok: #0d6e45;
+  --r: 10px; --r-pill: 99px; --bw: 1px; --shadow: none; --press: scale(.95);
+  --font: "Figtree", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --display: "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --display-weight: 800; --display-track: -.02em;
+  --ease: cubic-bezier(.2, .8, .2, 1); --t: 200ms;
+}
+
+[data-style="clash"] {
+  --bg: #19c2ff; --surface: #ffffff; --sunken: #ffe3dc; --ink: #161817; --muted: #54504e; --line: #161817;
+  --accent: #d32f10; --accent-ink: #ffffff; --alert: #a3123a; --ok: #00608a;
+  --r: 14px; --r-pill: 99px; --bw: 2px; --shadow: none; --press: translateX(3px) skewX(-4deg);
+  --font: "Figtree", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --display: "Barlow Condensed", "Avenir Next Condensed", Impact, sans-serif;
+  --display-weight: 900; --display-style: italic; --display-case: uppercase; --display-track: -.01em;
+  --ease: cubic-bezier(.1, 1, .1, 1); --t: 130ms;
+}
+
+[data-style="frost"] {
+  --bg: #dde5e8; --surface: #f6f9fa; --sunken: #cbd6da; --ink: #161817; --muted: #4c585c; --line: #a9b7bc;
+  --accent: #b5174b; --accent-ink: #ffffff; --alert: #a5200f; --ok: #1b6b4a;
+  --r: 4px; --r-pill: 4px; --bw: 1px; --shadow: none; --press: translateY(1px);
+  --font: "Figtree", "Avenir Next", "Segoe UI", system-ui, sans-serif; --display: var(--font);
+  --display-weight: 700; --display-track: -.045em;
+  --ease: cubic-bezier(.3, 0, .1, 1); --t: 320ms;
+}
+
+[data-style="riso"] {
+  --bg: #f5ecdf; --surface: #fff9ee; --sunken: #fbd9e8; --ink: #1c2266; --muted: #50548a; --line: #1c2266;
+  --accent: #b80f74; --accent-ink: #ffffff; --alert: #a8201a; --ok: #1f6a5a;
+  --r: 0px; --r-pill: 0px; --bw: 1.5px; --shadow: 5px 5px 0 #e58abb; --press: translate(4px, 4px);
+  --font: "Jost", "Gill Sans", Calibri, sans-serif;
+  --display: "Zilla Slab", "American Typewriter", Rockwell, serif;
+  --display-weight: 700; --display-track: -.01em;
+  --ease: steps(4, end); --t: 240ms;
+}
+
+[data-style="graphite"] {
+  color-scheme: dark;
+  --bg: #1b1b19; --surface: #242422; --sunken: #2e2e2b; --ink: #eceae4; --muted: #a9a69d; --line: #4a4945;
+  --accent: #ffb000; --accent-ink: #1a1200; --alert: #ff8573; --ok: #7fd394;
+  --r: 6px; --r-pill: 6px; --bw: 1px; --shadow: none; --press: scale(.98);
+  --font: "Figtree", "Avenir Next", "Segoe UI", system-ui, sans-serif; --display: var(--font);
+  --display-weight: 700; --display-track: -.03em;
+  --ease: linear; --t: 160ms;
+}
+
+[data-style="pop"] {
+  --bg: #ffd21f; --surface: #ffffff; --sunken: #fff0b0; --ink: #161817; --muted: #55523f; --line: #161817;
+  --accent: #d42c16; --accent-ink: #ffffff; --alert: #a3123a; --ok: #0b6b3a;
+  --r: 20px; --r-pill: 99px; --bw: 3px; --shadow: 0 5px 0 #161817; --press: translateY(5px);
+  --font: "Figtree", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --display: "Barlow Condensed", "Avenir Next Condensed", Impact, sans-serif;
+  --display-weight: 900; --display-case: uppercase; --display-track: -.015em;
+  --ease: cubic-bezier(.3, 1.8, .5, 1); --t: 340ms;
+}
+
+[data-style="gallery"] {
+  --bg: #e9ebe6; --surface: #ffffff; --sunken: #dfe3da; --ink: #22201c; --muted: #5b5d52; --line: #c1c5b8;
+  --accent: #3c5a3a; --accent-ink: #ffffff; --alert: #94291d; --ok: #3c5a3a;
+  --r: 2px; --r-pill: 2px; --bw: 1px; --shadow: 0 14px 28px -14px #22201c59; --press: translateY(1px);
+  --font: "Marcellus", Optima, Candara, "Gill Sans", sans-serif; --display: var(--font);
+  --display-weight: 400; --display-track: -.03em;
+  --ease: cubic-bezier(.3, .1, .2, 1); --t: 520ms;
+}
+
+[data-style="mono"] {
+  --bg: #ff7a1a; --surface: #ffffff; --sunken: #f2f0ea; --ink: #161817; --muted: #5c594f; --line: #161817;
+  --accent: #161817; --accent-ink: #ffffff; --alert: #a81b12; --ok: #12653a;
+  --r: 0px; --r-pill: 0px; --bw: 3px; --shadow: none; --press: none;
+  --font: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; --display: var(--font);
+  --display-weight: 700; --display-track: -.07em;
+  --ease: steps(2, end); --t: 120ms;
+}
