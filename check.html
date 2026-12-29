@@ -3,17 +3,33 @@
 <link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="styles.css"><style>body { margin: 0; font: 16px var(--font); background: var(--bg); } section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 20px; background: var(--surface); }</style></head><body>
 <p id="out" role="status"></p>
 <script type="module">
-// Pastes every component's code into a plain page and compares it with the live preview, in each style.
+// Pastes every component's code twice into a plain page: compares it with the live preview, in each style,
+// and makes sure the two copies stay independent.
 import { parts, code, styles } from './lib.js';
 const bad = [];
 addEventListener('error', (e) => bad.push(`script: ${e.message}`));
 for (const p of parts) {
-  const c = code(p), s = document.createElement('section'), st = document.createElement('style');
+  const c = code(p, 'one'), s = document.createElement('section'), st = document.createElement('style');
   st.textContent = c.css; document.head.append(st);
-  s.innerHTML = `<div>${c.html}</div><div><x-part name="${p.id}"></x-part></div>`; s.dataset.id = p.id; document.body.append(s);
+  s.innerHTML = `<div>${c.html}${code(p, 'two').html}</div><div><x-part name="${p.id}"></x-part></div>`; s.dataset.id = p.id; document.body.append(s);
   if (c.js) { try { new Function(c.js)(); } catch (e) { bad.push(`${p.id}: ${e.message}`); } }
 }
 await new Promise((r) => setTimeout(r, 3500));
+for (const s of document.querySelectorAll('section')) {
+  const live = s.querySelector('x-part').shadowRoot;
+  for (const copy of s.querySelectorAll(`.c-${s.dataset.id}`)) for (const state of [':checked', '[open]']) {
+    if (copy.querySelectorAll(state).length !== live.querySelectorAll(state).length) bad.push(`${s.dataset.id}: two copies share their ${state} state`);
+  }
+}
+const ids = [...document.querySelectorAll('[id]')].map((e) => e.id);
+for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) bad.push(`id used twice: ${id}`);
+for (const m of document.querySelectorAll('.c-menu')) {
+  const b = m.querySelector('.b'), list = m.querySelector('[popover]');
+  b.scrollIntoView({ block: 'center' }); b.click(); await new Promise((r) => setTimeout(r, 500));
+  const gap = list.getBoundingClientRect().top - b.getBoundingClientRect().bottom;
+  if (Math.abs(gap - 10) > 2) bad.push(`menu: opens ${Math.round(gap)}px from its own button`);
+  list.hidePopover();
+}
 for (const y of styles) {
   document.documentElement.dataset.style = y.id;
   await new Promise((r) => setTimeout(r, 700));

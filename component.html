@@ -2,6 +2,8 @@
 <html lang="en" data-style="plain"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Component Library</title>
 <script>try { const s = new URLSearchParams(location.search).get('style') || localStorage.getItem('style'); if (s) document.documentElement.dataset.style = s; } catch {}</script>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Component Library"><meta property="og:description" content="33 interface components in ten visual styles. Plain HTML, CSS and a little JavaScript, ready to copy."><meta property="og:type" content="website"><meta property="og:image" content="https://ronan-k.github.io/component-library/assets/social.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="site.css"></head><body>
 <a class="skip" href="#main">Skip to the component</a>
 <header class="top"><div><strong><a href="./">Component Library</a></strong><nav aria-label="Main"><a href="./#components">Components</a><a href="https://github.com/ronan-k/component-library">GitHub</a></nav></div><div class="wear" role="group" aria-label="Visual style" style="padding:0;min-height:0;gap:0"></div></header>
@@ -19,7 +21,7 @@ main.innerHTML = `<h1>${p.name}</h1><p>${p.note}</p>
 <h2>Code</h2><div class="src" role="group" aria-label="Code"></div><pre tabindex="0"><code></code></pre>
 <h2>In all ten styles</h2><div class="ten">${styles.map((s) => `<section data-style="${s.id}"><div class="cell"><x-part name="${p.id}"></x-part></div><p><b>${s.name}</b><span>${s.note}</span></p></section>`).join('')}</div>`;
 document.getElementById('again').onclick = () => main.querySelector('.stage x-part').play();
-const c = code(p), css = await fetch('styles.css').then((r) => r.text());
+let c = code(p); const css = await fetch('styles.css').then((r) => r.text());
 const vars = () => { const m = css.match(new RegExp(`(?:^|\\n)[^\\n{]*\\[data-style="${current()}"\\] \\{([^}]+)\\}`)); const base = css.match(/\[data-style="plain"\] \{([^}]+)\}/)[1]; return current() === 'plain' ? `:root {${base}}` : `/* shared defaults, then the ${current()} style */\n:root {${base}}\n:root {${m[1]}}`; };
 const tabs = { HTML: () => c.html, CSS: () => c.css, ...(c.js && { JavaScript: () => c.js }), 'Style variables': vars };
 const src = main.querySelector('.src'), out = main.querySelector('code'); let on = 'HTML';
@@ -28,7 +30,7 @@ const show = () => { out.textContent = tabs[on](); src.querySelectorAll('[data-t
 src.addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.t) { on = b.dataset.t; show(); return; }
-  try { await navigator.clipboard.writeText(out.textContent); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(out); b.textContent = 'Selected: press copy'; }
+  try { await navigator.clipboard.writeText(out.textContent); b.textContent = 'Copied'; if (on === 'HTML') { c = code(p); show(); } } catch { getSelection().selectAllChildren(out); b.textContent = 'Selected: press copy'; }
   setTimeout(() => { b.textContent = 'Copy'; }, 1500);
 });
 document.querySelector('.wear').addEventListener('click', show); show();

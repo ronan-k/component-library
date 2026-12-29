@@ -63,8 +63,12 @@ function prettyHtml(s) {
   return line.map((l) => l.text).join('\n');
 }
 
+/* Ids and group names get a suffix, so two copies on one page stay independent. */
+const own = (html, key) => html.replace(/ (id|name|popovertarget|aria-(?:labelledby|describedby|controls))="([^"]+)"/g, ` $1="$2-${key}"`);
+export const newKey = () => Math.random().toString(36).slice(2, 6).padEnd(4, '0');
+
 /** The same component as code to paste: every rule sits under one class, so nothing leaks. */
-export function code(p) {
+export function code(p, key = newKey()) {
   const cls = `c-${p.id}`;
   let css = p.css;
   const frames = [];
@@ -77,12 +81,12 @@ export function code(p) {
     css = css.slice(0, at) + css.slice(i);
   }
   const names = frames.map((f) => f.match(/@keyframes ([\w-]+)/)[1]);
-  const own = (s) => names.reduce((t, n) => t.replace(new RegExp(`(animation: )${n}\\b`, 'g'), `$1${cls}-${n}`), s);
-  css = own(css).replace(/:host/g, '&');
+  const rename = (s) => names.reduce((t, n) => t.replace(new RegExp(`(animation: )${n}\\b`, 'g'), `$1${cls}-${n}`), s);
+  css = rename(css).replace(/:host/g, '&');
   const all = [`.${cls} { &, & *, & *::before, & *::after { box-sizing: border-box; } ${css} }`, ...frames.map((f, i) => f.replace(names[i], `${cls}-${names[i]}`))];
   if (/animation:/.test(css)) all.push(`@media (prefers-reduced-motion: reduce) {\n  .${cls} * { animation-duration: 1ms !important; }\n}`);
   return {
-    html: prettyHtml(`<div class="${cls}">${p.html}</div>`),
+    html: prettyHtml(`<div class="${cls}">${own(p.html, key)}</div>`),
     css: all.map(prettyCss).join('\n\n'),
     js: p.init ? `const init = ${p.init.toString()};\n\ndocument.querySelectorAll('.${cls}').forEach(init);` : '',
   };

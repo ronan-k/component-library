@@ -1,17 +1,35 @@
 # Component Library
 
-Live: https://ronan-k.github.io/component-library/
+**One set of parts. Ten looks.** 33 interface components in plain HTML, CSS and a little JavaScript. No build, no dependency: open one, copy it, paste it.
 
-33 interface components in ten visual styles. Plain HTML, CSS and a little JavaScript: no build, no dependency.
+[![The same page in each of the ten styles](assets/styles.gif)](https://ronan-k.github.io/component-library/)
 
-- `index.html`: the gallery, with search and the style switcher.
-- `component.html?c=button`: one component, its code, and the same component in all ten styles.
-- `styles.css`: the ten styles, as variables for colour, shape, type and motion.
-- `components/`: the components. Each one is `{ id, name, note, html, css, init }` and reads only the style variables.
+**[Try it live](https://ronan-k.github.io/component-library/)**
+
+## What makes it different
+
+- **The style is separate from the component.** A component only reads variables for colour, shape, type and motion. Change the style and everything follows, down to how a button moves when pressed.
+- **The code you copy is the code you saw.** An automatic check pastes every component into a plain page and compares its size with the live preview in all ten styles.
+- **Native first.** Real checkboxes, radio buttons, `dialog`, `details` and popovers, so the keyboard works. Motion is cut when the system asks for less.
+
+## The components
+
+| Kind | Components |
+| --- | --- |
+| Actions | [Button](https://ronan-k.github.io/component-library/component.html?c=button), [Status button](https://ronan-k.github.io/component-library/component.html?c=button-status), [Hold to confirm](https://ronan-k.github.io/component-library/component.html?c=button-hold), [Switch](https://ronan-k.github.io/component-library/component.html?c=toggle), [Segmented control](https://ronan-k.github.io/component-library/component.html?c=segmented), [Like](https://ronan-k.github.io/component-library/component.html?c=like), [Stepper](https://ronan-k.github.io/component-library/component.html?c=stepper) |
+| Inputs | [Text field](https://ronan-k.github.io/component-library/component.html?c=text-field), [Checkbox list](https://ronan-k.github.io/component-library/component.html?c=checkbox), [Code field](https://ronan-k.github.io/component-library/component.html?c=code-field), [Slider](https://ronan-k.github.io/component-library/component.html?c=slider), [Tag input](https://ronan-k.github.io/component-library/component.html?c=tags), [Rating](https://ronan-k.github.io/component-library/component.html?c=rating) |
+| Display | [Card](https://ronan-k.github.io/component-library/component.html?c=card), [Stat](https://ronan-k.github.io/component-library/component.html?c=stat), [Accordion](https://ronan-k.github.io/component-library/component.html?c=accordion), [Table](https://ronan-k.github.io/component-library/component.html?c=table), [Avatar stack](https://ronan-k.github.io/component-library/component.html?c=avatars), [Timeline](https://ronan-k.github.io/component-library/component.html?c=timeline) |
+| Feedback | [Toast with undo](https://ronan-k.github.io/component-library/component.html?c=toast), [Dialog](https://ronan-k.github.io/component-library/component.html?c=dialog), [Progress](https://ronan-k.github.io/component-library/component.html?c=progress), [Skeleton](https://ronan-k.github.io/component-library/component.html?c=skeleton), [Notice](https://ronan-k.github.io/component-library/component.html?c=notice) |
+| Navigation | [Tabs](https://ronan-k.github.io/component-library/component.html?c=tabs), [Menu](https://ronan-k.github.io/component-library/component.html?c=menu), [Dock](https://ronan-k.github.io/component-library/component.html?c=dock), [Pagination](https://ronan-k.github.io/component-library/component.html?c=pagination) |
+| Motion | [Headline reveal](https://ronan-k.github.io/component-library/component.html?c=headline), [Marquee](https://ronan-k.github.io/component-library/component.html?c=marquee), [Tilt card](https://ronan-k.github.io/component-library/component.html?c=tilt-card), [Card stack](https://ronan-k.github.io/component-library/component.html?c=stack), [Before and after](https://ronan-k.github.io/component-library/component.html?c=reveal-slider) |
 
 ## Use a component
 
-Open its page, copy the HTML, the CSS, the JavaScript when there is some, and the style variables. The CSS uses native nesting under one class, so it does not leak into your page.
+1. Open its page and pick a style.
+2. Copy the HTML, the CSS, the JavaScript when there is some, and the style variables.
+3. For a second one on the same page, press Copy again on the HTML: ids and group names change each time, so the two stay independent.
+
+The CSS uses native nesting under one class, so it does not leak into your page. The styles use the open fonts in `fonts/`, and fall back to system fonts without them.
 
 ## Make your own style
 
@@ -19,7 +37,13 @@ Copy a block of `styles.css`, rename it and change the values.
 
 ## Work on it
 
-Serve the folder with any static server. `check.html` pastes the code of every component into a plain page and compares it with the preview, in each style.
+Serve the folder with any static server, for example `python3 -m http.server`.
+
+- `index.html`: the gallery, with search and the style switcher.
+- `component.html?c=button`: one component, its code, and the same component in all ten styles.
+- `styles.css`: the ten styles.
+- `components/`: the components. Each one is `{ id, name, note, html, css, init }`.
+- `check.html`: the check described above. It runs on every push.
 
 ## Licence
 
