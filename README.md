@@ -1,8 +1,8 @@
 # Component Library
 
-**One set of parts. Ten looks.** 33 interface components in plain HTML, CSS and a little JavaScript. No build, no dependency: open one, copy it, paste it.
+**One set of parts. Ten looks.** 40 interface components in plain HTML, CSS and a little JavaScript. No build, no dependency: open one, copy it, paste it.
 
-[![The same page in each of the ten styles](assets/styles.gif)](https://ronan-k.github.io/component-library/)
+[![The same booking card, chart and dial in each of the ten styles](assets/styles.gif)](https://ronan-k.github.io/component-library/)
 
 **[Try it live](https://ronan-k.github.io/component-library/)**
 
@@ -16,6 +16,7 @@
 
 | Kind | Components |
 | --- | --- |
+| Signature | [Booking card](https://ronan-k.github.io/component-library/component.html?c=booking), [Scrub chart](https://ronan-k.github.io/component-library/component.html?c=scrub-chart), [Slide to pay](https://ronan-k.github.io/component-library/component.html?c=slide-pay), [Live island](https://ronan-k.github.io/component-library/component.html?c=island), [Dial](https://ronan-k.github.io/component-library/component.html?c=dial), [Opening pills](https://ronan-k.github.io/component-library/component.html?c=sleep-pills), [Tray](https://ronan-k.github.io/component-library/component.html?c=tray) |
 | Actions | [Button](https://ronan-k.github.io/component-library/component.html?c=button), [Status button](https://ronan-k.github.io/component-library/component.html?c=button-status), [Hold to confirm](https://ronan-k.github.io/component-library/component.html?c=button-hold), [Switch](https://ronan-k.github.io/component-library/component.html?c=toggle), [Segmented control](https://ronan-k.github.io/component-library/component.html?c=segmented), [Like](https://ronan-k.github.io/component-library/component.html?c=like), [Stepper](https://ronan-k.github.io/component-library/component.html?c=stepper) |
 | Inputs | [Text field](https://ronan-k.github.io/component-library/component.html?c=text-field), [Checkbox list](https://ronan-k.github.io/component-library/component.html?c=checkbox), [Code field](https://ronan-k.github.io/component-library/component.html?c=code-field), [Slider](https://ronan-k.github.io/component-library/component.html?c=slider), [Tag input](https://ronan-k.github.io/component-library/component.html?c=tags), [Rating](https://ronan-k.github.io/component-library/component.html?c=rating) |
 | Display | [Card](https://ronan-k.github.io/component-library/component.html?c=card), [Stat](https://ronan-k.github.io/component-library/component.html?c=stat), [Accordion](https://ronan-k.github.io/component-library/component.html?c=accordion), [Table](https://ronan-k.github.io/component-library/component.html?c=table), [Avatar stack](https://ronan-k.github.io/component-library/component.html?c=avatars), [Timeline](https://ronan-k.github.io/component-library/component.html?c=timeline) |
@@ -44,6 +45,10 @@ Serve the folder with any static server, for example `python3 -m http.server`.
 - `styles.css`: the ten styles.
 - `components/`: the components. Each one is `{ id, name, note, html, css, init }`.
 - `check.html`: the check described above. It runs on every push.
+
+## Thanks
+
+The behaviour of the signature components was studied in [Open UI](https://github.com/21ar/open-ui), a collection of recorded interactions. The code and drawings here are original.
 
 ## Licence
 

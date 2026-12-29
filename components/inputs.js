@@ -1,16 +1,16 @@
 export default { id: 'inputs', name: 'Inputs', items: [
   { id: 'text-field', name: 'Text field', note: 'Label always visible. The error says how to fix it, once you leave the field.',
-    html: `<label class="f"><span>Email</span><input type="email" autocomplete="off" placeholder="name@example.com" aria-describedby="e"><small id="e" role="status"></small></label>`,
+    html: `<label class="f"><span>Email</span><input type="email" autocomplete="off" placeholder="name@example.com" aria-describedby="e"><small id="e" role="status">Only used to send your ticket</small></label>`,
     css: `.f { display: grid; gap: 7px; width: min(320px, 100%); font: 600 15px var(--font); color: var(--ink); }
 input { width: 100%; box-sizing: border-box; height: 50px; padding: 0 14px; border: max(var(--bw), 1.5px) solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 400 17px var(--font); }
 input::placeholder { color: var(--muted); }
 input:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
-.bad input { border-color: var(--alert); } small { min-height: 20px; font-size: 14px; font-weight: 500; color: var(--alert); }`,
-    init: (root) => { const f = root.querySelector('.f'), i = root.querySelector('input'), s = root.querySelector('small'); const check = () => { const bad = i.value && !/^\S+@\S+\.\S+$/.test(i.value); f.classList.toggle('bad', !!bad); i.setAttribute('aria-invalid', !!bad); s.textContent = bad ? 'Add the part after the @, like example.com' : ''; }; i.addEventListener('blur', check); i.addEventListener('input', () => f.classList.contains('bad') && check()); } },
+.bad input { border-color: var(--alert); } small { min-height: 20px; font-size: 14px; font-weight: 500; color: var(--muted); } .bad small { color: var(--alert); }`,
+    init: (root) => { const f = root.querySelector('.f'), i = root.querySelector('input'), s = root.querySelector('small'); const check = () => { const bad = i.value && !/^\S+@\S+\.\S+$/.test(i.value); f.classList.toggle('bad', !!bad); i.setAttribute('aria-invalid', !!bad); s.textContent = bad ? 'Add the part after the @, like example.com' : 'Only used to send your ticket'; }; i.addEventListener('blur', check); i.addEventListener('input', () => f.classList.contains('bad') && check()); } },
 
   { id: 'checkbox', name: 'Checkbox list', note: 'The tick draws itself and the line crosses the text.',
     html: `<div class="list"><label><input type="checkbox" checked><span>Collect references</span></label><label><input type="checkbox"><span>Sketch three directions</span></label><label><input type="checkbox"><span>Pick one and build it</span></label></div>`,
-    css: `.list { display: grid; } label { display: flex; align-items: center; gap: 12px; min-height: 46px; font: 500 17px var(--font); color: var(--ink); cursor: pointer; }
+    css: `.list { display: grid; } label { display: flex; align-items: center; gap: 12px; min-height: 44px; font: 500 17px var(--font); color: var(--ink); cursor: pointer; }
 input { appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border: max(var(--bw), 1.5px) solid var(--ink); border-radius: min(var(--r), 7px); background: var(--surface); display: grid; place-items: center; cursor: pointer; }
 input::after { content: ""; width: 12px; height: 6px; margin-top: -3px; border: solid var(--accent-ink); border-width: 0 0 3px 3px; transform: rotate(-45deg); clip-path: inset(0 100% 0 0); transition: clip-path var(--t) var(--ease); }
 input:checked { background: var(--accent); border-color: var(--accent); } input:checked::after { clip-path: inset(0 -3px -3px -3px); }
@@ -47,6 +47,6 @@ li button { width: 32px; height: 34px; border: 0; background: none; color: inher
 
   { id: 'rating', name: 'Rating', note: 'Radio buttons, so arrow keys work.',
     html: `<fieldset><legend>Rate it</legend>${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="rate" value="${n}" aria-label="${n} of 5"${n === 4 ? ' checked' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17.1l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8Z"/></svg></label>`).join('')}</fieldset>`,
-    css: `fieldset { display: flex; margin: 0; padding: 0; border: 0; } legend { padding: 0 0 6px; font: 600 15px var(--font); color: var(--ink); } label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; cursor: pointer; } input { position: absolute; opacity: 0; }
+    css: `fieldset { display: flex; margin: 0; padding: 0; border: 0; } legend { padding: 0 0 6px; font: 600 15px var(--font); color: var(--ink); } label { position: relative; display: grid; place-items: center; width: 44px; height: 48px; cursor: pointer; } input { position: absolute; opacity: 0; }
 svg { width: 34px; fill: var(--accent); stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; transition: transform var(--t) var(--ease); } label:has(:checked) ~ label svg { fill: none; } label:hover svg, label:has(:checked) svg { transform: scale(1.14); } label:has(:focus-visible) { outline: 3px solid var(--accent); border-radius: var(--r); }` },
 ] };
