@@ -72,14 +72,14 @@ input:focus-visible + .track { outline: 3px solid var(--accent); outline-offset:
 .seg:has(label:nth-of-type(3) :checked) .mark { transform: translateX(200%); }` },
 
   { id: 'like', name: 'Like', note: 'The count rolls to its new value, up or down.',
-    html: `<button class="like" aria-pressed="false" aria-label="Like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.7 4.7 0 0 1 12 6.7a4.7 4.7 0 0 1 8.5 2.7c0 6.2-8.5 11.1-8.5 11.1Z"/></svg><span class="n"><b>128</b><b>129</b></span></button>`,
+    html: `<button class="like" aria-pressed="false" aria-label="Like, 128"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.7 4.7 0 0 1 12 6.7a4.7 4.7 0 0 1 8.5 2.7c0 6.2-8.5 11.1-8.5 11.1Z"/></svg><span class="n" aria-hidden="true"><b>128</b><b>129</b></span></button>`,
     css: `.like { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 20px; border: var(--bw) solid var(--line); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font: 600 17px var(--font); box-shadow: var(--shadow); cursor: pointer; }
 .like svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform var(--t) var(--ease); }
 .like[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--accent); transform: scale(1.18) rotate(-8deg); }
 .n { display: grid; height: 24px; line-height: 24px; overflow: hidden; font-variant-numeric: tabular-nums; }
 .n b { font-weight: 600; transition: transform calc(var(--t) * 1.4) var(--ease); }
 .like[aria-pressed="true"] .n b { transform: translateY(-24px); }`,
-    init: (root) => { const b = root.querySelector('.like'); b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')); } },
+    init: (root) => { const b = root.querySelector('.like'); b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `Like, ${on ? 129 : 128}`); }); } },
 
   { id: 'stepper', name: 'Stepper', note: 'A number between two buttons. The value slides in the direction it went.',
     html: `<div class="step" role="group" aria-label="Seats"><button aria-label="Fewer">−</button><output>2</output><button aria-label="More">+</button></div>`,
