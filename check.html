@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" data-style="plain"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Check</title>
-<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="styles.css"><style>body { margin: 0; font: 16px var(--font); background: var(--bg); } section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 20px; background: var(--surface); }</style></head><body>
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="styles.css"><style>body { margin: 0; font: 16px var(--font); background: var(--bg); } 
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 20px; background: var(--surface); }</style></head><body>
 <p id="out" role="status"></p>
 <script type="module">
 // Pastes every component's code twice into a plain page: compares it with the live preview, in each style,
@@ -9,13 +10,13 @@ import { parts, code, styles } from './lib.js';
 const bad = [];
 addEventListener('error', (e) => bad.push(`script: ${e.message}`));
 for (const p of parts) {
-  const c = code(p, 'one'), s = document.createElement('section'), st = document.createElement('style');
+  const c = code(p, 'one'), s = document.createElement('div'), st = document.createElement('style');
   st.textContent = c.css; document.head.append(st);
-  s.innerHTML = `<div>${c.html}${code(p, 'two').html}</div><div><x-part name="${p.id}"></x-part></div>`; s.dataset.id = p.id; document.body.append(s);
-  if (c.js) { try { new Function(c.js)(); } catch (e) { bad.push(`${p.id}: ${e.message}`); } }
+  s.innerHTML = `<div>${c.html}${code(p, 'two').html}</div><div><x-part name="${p.id}"></x-part></div>`; s.className = 'pair'; s.dataset.id = p.id; document.body.append(s);
+  if (c.js) { const js = document.createElement('script'); js.textContent = c.js; document.body.append(js); }
 }
 await new Promise((r) => setTimeout(r, 3500));
-for (const s of document.querySelectorAll('section')) {
+for (const s of document.querySelectorAll('.pair')) {
   const live = s.querySelector('x-part').shadowRoot;
   for (const copy of s.querySelectorAll(`.c-${s.dataset.id}`)) for (const state of [':checked', '[open]']) {
     if (copy.querySelectorAll(state).length !== live.querySelectorAll(state).length) bad.push(`${s.dataset.id}: two copies share their ${state} state`);
@@ -33,7 +34,7 @@ for (const m of document.querySelectorAll('.c-menu')) {
 for (const y of styles) {
   document.documentElement.dataset.style = y.id;
   await new Promise((r) => setTimeout(r, 700));
-  for (const s of document.querySelectorAll('section')) {
+  for (const s of document.querySelectorAll('.pair')) {
     const a = s.querySelector(`.c-${s.dataset.id}`).getBoundingClientRect(), b = s.querySelector('x-part').getBoundingClientRect();
     if (Math.abs(a.height - b.height) > 2) bad.push(`${y.id} ${s.dataset.id}: ${Math.round(a.height)} pasted, ${Math.round(b.height)} live`);
     if (s.scrollWidth > s.clientWidth + 1) bad.push(`${y.id} ${s.dataset.id}: overflows`);

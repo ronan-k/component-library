@@ -4,22 +4,23 @@ import display from './components/display.js';
 import feedback from './components/feedback.js';
 import navigation from './components/navigation.js';
 import motion from './components/motion.js';
+import signature from './components/signature.js';
 
-export const groups = [actions, inputs, display, feedback, navigation, motion];
+export const groups = [signature, actions, inputs, display, feedback, navigation, motion];
 export const parts = groups.flatMap((g) => g.items.map((i) => ({ ...i, group: g.id, groupName: g.name })));
 export const find = (id) => parts.find((p) => p.id === id);
 
 export const styles = [
-  ['plain', 'Plain', 'White, one blue, quick settle'],
+  ['plain', 'Plain', 'Soft grey, one blue, quick settle'],
   ['press', 'Press', 'Salmon paper, high-contrast serif, square'],
-  ['tile', 'Tile', 'White tiles on deep blue'],
-  ['clash', 'Clash', 'Heavy italics, red on cyan, snaps'],
+  ['tile', 'Tile', 'White tiles on night blue'],
+  ['clash', 'Clash', 'Heavy italics, red on sky blue, snaps'],
   ['frost', 'Frost', 'Cool grey, tight type, slow start'],
   ['riso', 'Riso', 'Two inks, offset shadow, stepped motion'],
   ['graphite', 'Graphite', 'Dark, amber, linear'],
-  ['pop', 'Pop', 'Yellow, thick outlines, overshoots'],
+  ['pop', 'Pop', 'Warm yellow, thick outlines, overshoots'],
   ['gallery', 'Gallery', 'Pale green, light type, long fades'],
-  ['mono', 'Mono', 'Orange, monospace, hard steps'],
+  ['mono', 'Mono', 'Paper, burnt orange, hard steps'],
 ].map(([id, name, note]) => ({ id, name, note }));
 
 const BASE = `:host { display: block; } *, *::before, *::after { box-sizing: border-box; } button, input { -webkit-tap-highlight-color: transparent; } button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; } }`;
@@ -40,6 +41,10 @@ export class Part extends HTMLElement {
 }
 customElements.define('x-part', Part);
 
+/** Classes for the stage of a component. */
+const BIG = ['button', 'button-status', 'button-hold', 'like', 'stepper', 'menu', 'toast', 'dialog'];
+export const stage = (p) => `cell ${p.bare ? 'bare' : 'sheet-on'}${['toggle', 'button', 'avatars', 'pagination', 'rating', 'checkbox', 'dial', 'stack'].includes(p.id) ? '' : ' fill'}${['scrub-chart', 'sleep-pills', 'headline', 'marquee'].includes(p.id) ? '' : ' snug'}${BIG.includes(p.id) ? ' big' : ''}${['tilt-card', 'stack'].includes(p.id) ? ' bigger' : ''}`;
+
 /* One declaration per line, two spaces per level. */
 function prettyCss(s) {
   let out = '', depth = 0, paren = 0;
@@ -52,7 +57,7 @@ function prettyCss(s) {
   return out.trim();
 }
 function prettyHtml(s) {
-  const VOID = /^<(input|br|hr|path|rect|circle)\b/, line = [];
+  const VOID = /^<(input|br|hr|path|rect|circle|line)\b/, line = [];
   let depth = 0;
   for (const t of s.replace(/>\s+</g, '><').match(/<[^>]+>|[^<]+/g)) {
     if (!t.trim()) continue;
@@ -88,21 +93,36 @@ export function code(p, key = newKey()) {
   return {
     html: prettyHtml(`<div class="${cls}">${own(p.html, key)}</div>`),
     css: all.map(prettyCss).join('\n\n'),
-    js: p.init ? `const init = ${p.init.toString()};\n\ndocument.querySelectorAll('.${cls}').forEach(init);` : '',
+    js: p.init ? `{\n  const init = ${p.init.toString()};\n\n  document.querySelectorAll('.${cls}').forEach(init);\n}` : '',
   };
 }
 
 /* The chosen style applies to the whole site and is remembered. */
 export const current = () => document.documentElement.dataset.style;
+export const stored = () => { try { return localStorage.getItem('style'); } catch { return null; } };
+let chosen = '';
+/** What the visitor picked: a style, or 'mix' when nothing was picked yet. */
+export const worn = () => chosen || 'mix';
 export function wear(id) {
-  if (!styles.some((s) => s.id === id)) id = 'plain';
-  document.documentElement.dataset.style = id;
-  try { localStorage.setItem('style', id); } catch { /* private mode */ }
-  document.querySelectorAll('[data-wear]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.wear === id));
+  chosen = styles.some((s) => s.id === id) ? id : 'mix';
+  document.documentElement.dataset.style = chosen === 'mix' ? 'plain' : chosen;
+  try { localStorage.setItem('style', chosen); } catch { /* private mode */ }
+  dispatchEvent(new Event('wear'));
 }
-export function picker(el) {
-  el.innerHTML = styles.map((s) => `<button data-wear="${s.id}" data-style="${s.id}" aria-pressed="${s.id === current()}">${s.name}</button>`).join('');
-  const on = el.querySelector('[aria-pressed=true]');
-  if (on) el.scrollLeft = on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2;
-  el.addEventListener('click', (e) => { const b = e.target.closest('[data-wear]'); if (b) wear(b.dataset.wear); });
+/** Ten swatches, each one wearing its own style. With `mix`, a first one gives every tile the style it had. */
+export function picker(el, mix) {
+  const all = [...(mix ? [{ id: 'mix', name: 'Mixed' }] : []), ...styles];
+  el.innerHTML = `<button aria-expanded="false" aria-label="Component style"></button><div>${all.map((s) => `<button data-wear="${s.id}"${s.id === 'mix' ? ' class="mix"' : ` data-style="${s.id}"`} aria-label="${s.name}" title="${s.name}"><i></i></button>`).join('')}</div>`;
+  const open = el.firstElementChild;
+  const tell = () => { const s = all.find((x) => x.id === worn()) || all.find((x) => x.id === current()); open.innerHTML = `<i${s.id === 'mix' ? '' : ` data-style="${s.id}"`}></i>${s.name}`; open.classList.toggle('mix', s.id === 'mix'); el.querySelectorAll('[data-wear]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.wear === s.id)); };
+  addEventListener('wear', tell); tell();
+  open.addEventListener('click', () => open.setAttribute('aria-expanded', open.getAttribute('aria-expanded') !== 'true'));
+  el.addEventListener('click', (e) => { const b = e.target.closest('[data-wear]'); if (b) { wear(b.dataset.wear); open.setAttribute('aria-expanded', 'false'); } });
+}
+/** Light or dark page around the components. The components keep their own style. */
+export function theme(b) {
+  const root = document.documentElement;
+  const tell = () => b.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+  b.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch { /* private mode */ } tell(); });
+  tell();
 }
